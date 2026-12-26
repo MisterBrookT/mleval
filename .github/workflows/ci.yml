@@ -1,0 +1,26 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen --extra dev --extra test        # one env: uv.lock + .python-version
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/python tools/check.py      # lines, dates, layout, dead, dupes
+      - run: .venv/bin/python tools/check.py run pr        # total + 10 slowest files; budget 5 min
+      - run: .venv/bin/python tools/check.py floors   # every test + coverage and test-count floors
+      - if: github.event_name == 'pull_request'
+        run: .venv/bin/python tools/check.py base origin/${{ github.base_ref }}

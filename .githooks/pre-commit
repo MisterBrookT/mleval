@@ -1,0 +1,4 @@
+#!/bin/sh
+# Commit run (docs/code_quality.md): ruff on the staged files + the nearest tests (tools/check.py commit), one line with
+# the total and slowest part; budget 10 s, over warns. Background priority. Enable: git config core.hooksPath .githooks
+nice -n 10 .venv/bin/python tools/check.py commit || { echo "pre-commit: ruff or tests failed"; exit 1; }

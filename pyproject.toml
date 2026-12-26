@@ -1,0 +1,37 @@
+[project]
+name = "mleval"
+version = "0.1.7"
+description = "Small general eval framework: Sample/Dataset/Score/EvalLog, metrics with n/a, gates, one report table"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "vulture", "pylint"]
+test = ["hypothesis"]   # property tests only; the package stays stdlib-only at runtime
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mleval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["mleval", "tests", "tools"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E722", "S110", "C901"]
+[tool.ruff.lint.flake8-bandit]
+check-typed-exception = true
+[tool.ruff.lint.mccabe]
+max-complexity = 10   # baseline: no file over it, no per-file ignores (check.py size)
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S110"]
+
+[tool.coverage.run]
+omit = ["*/tests/*"]

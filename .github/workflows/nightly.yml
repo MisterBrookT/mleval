@@ -1,0 +1,25 @@
+name: nightly
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen --extra dev --extra test
+      - run: .venv/bin/python tools/check.py lines dates layout dead dupes names hotspots
+      - run: .venv/bin/python tools/check.py run nightly
+      - run: .venv/bin/python tools/check.py floors
+      - if: failure()
+        run: gh issue create --title "nightly red $(date +%F)" --body "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -89,7 +89,8 @@ def test_commit_runs_the_nearest_tests():
                                                          "mleval/core/tests/test_metric_prop.py"]
     assert C.nearest(["mleval/gates/tests/test_floor.py"]) == ["mleval/gates/tests/test_floor.py"]
     assert C.nearest(["README.md"]) == []
-    assert C.nearest(["mleval/__init__.py"]) == ["tests/test_flow_boundary.py", "tests/test_flow_public_api.py"]
+    assert C.nearest(["mleval/__init__.py"]) == ["tests/test_flow_boundary.py", "tests/test_flow_public_api.py",
+                                                    "tests/test_flow_readme.py"]
 
 
 def test_commit_line_total_slowest_and_warning():

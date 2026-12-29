@@ -87,6 +87,10 @@
   "commit",
   0.26
  ],
+ "tests/test_flow_readme.py": [
+  "commit",
+  0.27
+ ],
  "tools/tests/test_check.py": [
   "commit",
   0.53
